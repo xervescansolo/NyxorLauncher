@@ -67,3 +67,14 @@ jobs:
           name: NyxorLauncher-debug-apk
           path: out/*.apk
           if-no-files-found: error
+      - name: Publish Beta V1 release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: beta-v1
+          name: NyxorLauncher Beta V1
+          prerelease: true
+          body: |
+            NyxorLauncher Beta V1 by nyxora_xd
+            Minecraft Java launcher for Android. Rebranded fork of MojoLauncher / PojavLauncher.
+            Discord: https://discord.gg/5YJxTM6reH
+          files: out/*.apk
