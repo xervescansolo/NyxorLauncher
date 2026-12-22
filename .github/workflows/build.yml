@@ -1,0 +1,61 @@
+name: Extract and Build NyxorLauncher
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'nyxor.part-*'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract source packs
+        run: |
+          if ls nyxor.part-* >/dev/null 2>&1; then
+            cat nyxor.part-* > /tmp/nyxor-src.zip
+            unzip -q -o /tmp/nyxor-src.zip
+            rsync -a NyxorLauncher/ ./
+            rm -rf NyxorLauncher nyxor.part-*
+            git config user.name "nyxora_xd"
+            git config user.email "nyxora_xd@users.noreply.github.com"
+            git add -A
+            git commit -m "NyxorLauncher by nyxora_xd - rebranded MojoLauncher fork" || echo "nothing to commit"
+            git push || echo "push skipped"
+          fi
+      - name: Get LTW
+        uses: dawidd6/action-download-artifact@v6
+        continue-on-error: true
+        with:
+          repo: MojoLauncher/LTW
+          workflow: android.yml
+          workflow_conclusion: success
+          name: output-aar
+          path: app_mojo/libs
+      - name: Get Mesa
+        uses: dawidd6/action-download-artifact@v6
+        continue-on-error: true
+        with:
+          repo: MojoLauncher/mesa-unified2
+          workflow: android.yml
+          workflow_conclusion: success
+          branch: mojo/26.3
+          name: mesa-aar
+          path: app_mojo/libs
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14.5"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build NyxorLauncher debug APK
+        run: |
+          gradle :app_mojo:assembleFullDebug
+          mkdir -p out
+          cp app_mojo/build/outputs/apk/full/debug/app_mojo-full-debug.apk out/NyxorLauncher-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NyxorLauncher-debug-apk
+          path: out/NyxorLauncher-debug.apk
