@@ -61,7 +61,7 @@ jobs:
           mkdir -p out
           find app_mojo/build/outputs -name "*.apk" -print
           find app_mojo/build/outputs -name "*.apk" -exec cp {} out/ \;
-          for f in out/*.apk; do mv "$f" out/NyxorLauncher-Beta-V1.apk; done
+          for f in out/*.apk; do mv "$f" out/NyxorLauncher-Beta-V2.apk; done
           ls -lh out/
       - uses: actions/upload-artifact@v4
         with:
@@ -69,17 +69,17 @@ jobs:
           path: out/*.apk
           if-no-files-found: error
       - name: Create ZIP of APK
-        run: cd out && zip NyxorLauncher-Beta-V1.zip NyxorLauncher-Beta-V1.apk && ls -lh
-      - name: Publish Beta V1 release
+        run: cd out && zip NyxorLauncher-Beta-V2.zip NyxorLauncher-Beta-V2.apk && ls -lh
+      - name: Publish Beta V2 release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: beta-v1
-          name: NyxorLauncher Beta V1
+          tag_name: beta-v2
+          name: NyxorLauncher Beta V2
           prerelease: true
           body: |
-            NyxorLauncher Beta V1 by nyxora_xd
+            NyxorLauncher Beta V2 by nyxora_xd
             Minecraft Java launcher for Android. Rebranded fork of MojoLauncher / PojavLauncher.
             Discord: https://discord.gg/5YJxTM6reH
           files: |
-            out/NyxorLauncher-Beta-V1.apk
-            out/NyxorLauncher-Beta-V1.zip
+            out/NyxorLauncher-Beta-V2.apk
+            out/NyxorLauncher-Beta-V2.zip
