@@ -52,10 +52,15 @@ jobs:
           java-version: '17'
       - name: Build NyxorLauncher debug APK
         run: |
+          rm -rf app_mojo/src/main/jni/glfw app_mojo/src/main/jni/mojoexec app_mojo/src/main/jni/sdl
+          ln -s ../../../../glfw app_mojo/src/main/jni/glfw
+          ln -s ../../../../mojoexec app_mojo/src/main/jni/mojoexec
+          ln -s ../../../../sdl app_mojo/src/main/jni/sdl
+          ls -la app_mojo/src/main/jni/
           gradle :app_mojo:assembleFullDebug
           mkdir -p out
           cp app_mojo/build/outputs/apk/full/debug/app_mojo-full-debug.apk out/NyxorLauncher-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: NyxorLauncher-debug-apk
-          path: out/NyxorLauncher-debug.apk
+          path: out/NyxorLauncher-debug-apk
