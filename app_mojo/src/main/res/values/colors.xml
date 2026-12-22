@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="control_button_color">#4CC4C4C4</color>
+    <color name="control_button_pressed_color">#4D000000</color>
+
+    <color name="minebutton_color">#C81E3A</color>
+    <color name="minebutton_secondary">#2A0A12</color>
+    <color name="background_app">#12060A</color>
+    <color name="divider">@color/background_overlay</color>
+    <color name="background_overlay">#3A0E18</color>
+    <color name="background_status_bar">#1A050A</color>
+    <color name="background_bottom_bar">#16040A</color>
+    <color name="icon_outline_color">#FFFFFF</color>
+
+    <color name="primary_text">#FFFFFF</color>
+    <color name="secondary_text">#D8B4BC</color>
+
+</resources>
