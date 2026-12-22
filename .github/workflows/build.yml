@@ -59,8 +59,11 @@ jobs:
           ls -la app_mojo/src/main/jni/
           gradle :app_mojo:assembleFullDebug
           mkdir -p out
-          cp app_mojo/build/outputs/apk/full/debug/app_mojo-full-debug.apk out/NyxorLauncher-debug.apk
+          find app_mojo/build/outputs -name "*.apk" -print
+          find app_mojo/build/outputs -name "*.apk" -exec cp {} out/ \;
+          ls -lh out/
       - uses: actions/upload-artifact@v4
         with:
           name: NyxorLauncher-debug-apk
-          path: out/NyxorLauncher-debug-apk
+          path: out/*.apk
+          if-no-files-found: error
