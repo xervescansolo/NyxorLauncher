@@ -10,6 +10,7 @@
     android:orientation="vertical"
     android:background="@drawable/nyxor_bg_gradient">
 
+    <ImageView android:id="@+id/nyxor_logo" android:layout_width="64dp" android:layout_height="64dp" android:layout_margin="12dp" android:src="@drawable/ic_mojo_full" app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"/>
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
