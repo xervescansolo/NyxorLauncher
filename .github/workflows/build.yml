@@ -60,6 +60,7 @@ jobs:
           java-version: '21'
       - name: Android SDK
         uses: android-actions/setup-android@v3
+        continue-on-error: true
       - name: Build debug APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
