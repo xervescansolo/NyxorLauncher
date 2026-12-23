@@ -76,7 +76,11 @@ jobs:
           ls -la app_mojo/libs/ || true
           ./gradlew :app_mojo:assembleDebug --stacktrace
           mkdir -p out
-          cp app_mojo/build/outputs/apk/debug/*.apk out/NyxorLauncher-Beta-V3.apk
+          find app_mojo/build/outputs/apk -name '*.apk' -print
+          APK=$(find app_mojo/build/outputs/apk -name '*full*debug*.apk' | head -n 1)
+          if [ -z "$APK" ]; then APK=$(find app_mojo/build/outputs/apk -name '*.apk' | head -n 1); fi
+          echo "Using APK: $APK"
+          cp "$APK" out/NyxorLauncher-Beta-V3.apk
           unzip -l out/NyxorLauncher-Beta-V3.apk | grep -E "libEGL_legacy|libgallium_dri|libltw|libgl4es" || true
           cd out && zip -r NyxorLauncher-Beta-V3.zip NyxorLauncher-Beta-V3.apk && ls -lh
       - uses: actions/upload-artifact@v4
