@@ -13,6 +13,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+      - name: Clone native submodules
+        run: |
+          git clone --depth 1 https://github.com/MojoLauncher/mojoexec app_mojo/src/main/jni/mojoexec
+          git clone --depth 1 https://github.com/MojoLauncher/glfw app_mojo/src/main/jni/glfw
+          git clone --depth 1 https://github.com/MojoLauncher/sdl app_mojo/src/main/jni/sdl
+          ls app_mojo/src/main/jni/
       - name: Extract source packs
         run: |
           if ls nyxor.part-* >/dev/null 2>&1; then
