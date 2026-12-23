@@ -37,49 +37,58 @@ jobs:
         uses: dawidd6/action-download-artifact@v6
         continue-on-error: true
         with:
-          repo: MojoLauncher/mesa-unified2
+          repo: MojoLauncher/Mesa
           workflow: android.yml
           workflow_conclusion: success
-          branch: mojo/26.3
-          name: mesa-aar
+          name: output-aar
           path: app_mojo/libs
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Get GL4ES
+        uses: dawidd6/action-download-artifact@v6
+        continue-on-error: true
         with:
-          gradle-version: "8.14.5"
-      - uses: actions/setup-java@v4
+          repo: MojoLauncher/GL4ES
+          workflow: android.yml
+          workflow_conclusion: success
+          name: output-aar
+          path: app_mojo/libs
+      - name: Fix gradle daemon jvm criteria
+        run: rm -f gradle/gradle-daemon-jvm.properties
+      - name: JDK 21
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-      - name: Build NyxorLauncher debug APK
+          java-version: '21'
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Build debug APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          rm -rf app_mojo/src/main/jni/glfw app_mojo/src/main/jni/mojoexec app_mojo/src/main/jni/sdl
-          ln -s ../../../../glfw app_mojo/src/main/jni/glfw
-          ln -s ../../../../mojoexec app_mojo/src/main/jni/mojoexec
-          ln -s ../../../../sdl app_mojo/src/main/jni/sdl
-          ls -la app_mojo/src/main/jni/
-          gradle :app_mojo:assembleFullDebug
+          ls -la app_mojo/libs/ || true
+          ./gradlew :app_mojo:assembleDebug --stacktrace
           mkdir -p out
-          find app_mojo/build/outputs -name "*.apk" -print
-          find app_mojo/build/outputs -name "*.apk" -exec cp {} out/ \;
-          for f in out/*.apk; do mv "$f" out/NyxorLauncher-Beta-V2.apk; done
-          ls -lh out/
+          cp app_mojo/build/outputs/apk/debug/*.apk out/NyxorLauncher-Beta-V3.apk
+          unzip -l out/NyxorLauncher-Beta-V3.apk | grep -E "libEGL_legacy|libgallium_dri|libltw|libgl4es" || true
+          cd out && zip -r NyxorLauncher-Beta-V3.zip NyxorLauncher-Beta-V3.apk && ls -lh
       - uses: actions/upload-artifact@v4
         with:
-          name: NyxorLauncher-debug-apk
-          path: out/*.apk
-          if-no-files-found: error
-      - name: Create ZIP of APK
-        run: cd out && zip NyxorLauncher-Beta-V2.zip NyxorLauncher-Beta-V2.apk && ls -lh
-      - name: Publish Beta V2 release
+          name: NyxorLauncher-Beta-V3
+          path: out/
+      - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: beta-v2
-          name: NyxorLauncher Beta V2
-          prerelease: true
+          tag_name: beta-v3
+          name: NyxorLauncher Beta V3
           body: |
-            NyxorLauncher Beta V2 by nyxora_xd
-            Minecraft Java launcher for Android. Rebranded fork of MojoLauncher / PojavLauncher.
-            Discord: https://discord.gg/5YJxTM6reH
+            NyxorLauncher Beta V3 by nyxora_xd
+            Minecraft Java launcher for Android (MojoLauncher fork, rebranded)
+
+            Beta V3 changes:
+            - LegacyZink renderer bundled fallback (mesalegacy.aar: libEGL_legacy, libgallium_dri) for Mali / old GPUs where Zink crashes
+            - MesaRenderSpec: LegacyZink fallback
+            - Includes previous fixes: LTW/GL4ES/Mesa aars, NyxorLauncher branding, menu background, runtime fix
+
+            Install NyxorLauncher-Beta-V3.apk. Zip contains same APK.
           files: |
-            out/NyxorLauncher-Beta-V2.apk
-            out/NyxorLauncher-Beta-V2.zip
+            out/NyxorLauncher-Beta-V3.apk
+            out/NyxorLauncher-Beta-V3.zip
