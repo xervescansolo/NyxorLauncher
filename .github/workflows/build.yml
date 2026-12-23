@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - name: Extract source packs
         run: |
           if ls nyxor.part-* >/dev/null 2>&1; then
