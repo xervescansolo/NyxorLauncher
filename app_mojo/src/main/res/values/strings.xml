@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App name part -->
     <string name="app_short_name">NyxorLauncher</string>
-    <string name="nyxor_credit">NyxorLauncher by nyxora_xd • Based on MojoLauncher / PojavLauncher</string>
+    <string name="nyxor_credit">NyxorLauncher by nyxora_xd 👑</string>
 
     <!-- Action bar part -->
 
