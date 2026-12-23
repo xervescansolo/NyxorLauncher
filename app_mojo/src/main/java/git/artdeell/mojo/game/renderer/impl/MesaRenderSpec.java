@@ -154,10 +154,18 @@ public class MesaRenderSpec implements RenderSpec {
         }
         public boolean setupRenderer() {
             MojoExec.preloadVulkan();
-            return super.setupRenderer();
+            if (super.setupRenderer()) return true;
+            // NyxorLauncher bundles mesalegacy.aar, so fall back to own native libs
+            return MojoExec.prepareEgl(new File(Tools.NATIVE_LIB_DIR, library()).getAbsolutePath(), true, false, 0);
+        }
+        public String librarySearchPath() {
+            String pluginPath = null;
+            try { pluginPath = super.librarySearchPath(); } catch (Exception ignored) {}
+            return pluginPath != null ? pluginPath : Tools.NATIVE_LIB_DIR;
         }
         public boolean compatibleDevice(Context context) {
-            return GpuUtils.checkVulkanSupport(context.getPackageManager()) && super.compatibleDevice(context);
+            boolean bundled = new File(Tools.NATIVE_LIB_DIR, library()).exists();
+            return GpuUtils.checkVulkanSupport(context.getPackageManager()) && (bundled || super.compatibleDevice(context));
         }
         public String library() {
             return "libEGL_legacy.so";
