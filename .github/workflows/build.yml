@@ -80,28 +80,28 @@ jobs:
           APK=$(find app_mojo/build/outputs/apk -name '*full*debug*.apk' | head -n 1)
           if [ -z "$APK" ]; then APK=$(find app_mojo/build/outputs/apk -name '*.apk' | head -n 1); fi
           echo "Using APK: $APK"
-          cp "$APK" out/NyxorLauncher-Beta-V7.apk
-          unzip -l out/NyxorLauncher-Beta-V7.apk | grep -E "libEGL_legacy|libgallium_dri|libltw|libgl4es" || true
-          cd out && zip -r NyxorLauncher-Beta-V7.zip NyxorLauncher-Beta-V7.apk && ls -lh
+          cp "$APK" out/NyxorLauncher-Beta-V8.apk
+          unzip -l out/NyxorLauncher-Beta-V8.apk | grep -E "libEGL_legacy|libgallium_dri|libltw|libgl4es" || true
+          cd out && zip -r NyxorLauncher-Beta-V8.zip NyxorLauncher-Beta-V8.apk && ls -lh
       - uses: actions/upload-artifact@v4
         with:
-          name: NyxorLauncher-Beta-V7
+          name: NyxorLauncher-Beta-V8
           path: out/
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: beta-v7
-          name: NyxorLauncher Beta V7
+          tag_name: beta-v8
+          name: NyxorLauncher Beta V8
           body: |
-            NyxorLauncher Beta V7 by nyxora_xd
+            NyxorLauncher Beta V8 by nyxora_xd
             Minecraft Java launcher for Android
 
-            Beta V7 changes: New modern home UI
-            - LegacyZink renderer bundled fallback (mesalegacy.aar: libEGL_legacy, libgallium_dri) for Mali / old GPUs where Zink crashes
-            - MesaRenderSpec: LegacyZink fallback
+            Beta V8 changes:
+            - Modrinth downloads with instance picker for mods, resource packs and shader packs
+            - Always use Latest
             - Includes previous fixes: LTW/GL4ES/Mesa aars, NyxorLauncher branding, menu background, runtime fix
 
-            Install NyxorLauncher-Beta-V7.apk. Zip contains same APK.
+            Install NyxorLauncher-Beta-V8.apk. Zip contains same APK.
           files: |
-            out/NyxorLauncher-Beta-V7.apk
-            out/NyxorLauncher-Beta-V7.zip
+            out/NyxorLauncher-Beta-V8.apk
+            out/NyxorLauncher-Beta-V8.zip
