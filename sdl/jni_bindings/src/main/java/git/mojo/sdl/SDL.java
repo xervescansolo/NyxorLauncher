@@ -29,12 +29,14 @@ public class SDL {
     private static int mCompiledSubsystems = SDL_INIT_EVERYTHING;
     private static final ClassLoader CLASS_LOADER = SDLActivity.class.getClassLoader();
 
+    public static native void nativeSetupJNI();
+
     static public void setupJNI() {
         setupJNI(SDL_INIT_EVERYTHING);
     }
 
     static public void setupJNI(int subsystems) {
-        SDLActivity.nativeSetupJNI();
+        nativeSetupJNI();
 
         mCompiledSubsystems = SDLActivity.nativeGetCompiledSubsystems();
         mInitializedSubsystems = (subsystems & mCompiledSubsystems);
