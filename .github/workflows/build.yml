@@ -80,28 +80,29 @@ jobs:
           APK=$(find app_mojo/build/outputs/apk -name '*full*debug*.apk' | head -n 1)
           if [ -z "$APK" ]; then APK=$(find app_mojo/build/outputs/apk -name '*.apk' | head -n 1); fi
           echo "Using APK: $APK"
-          cp "$APK" out/NyxorLauncher-Beta-V8.apk
-          unzip -l out/NyxorLauncher-Beta-V8.apk | grep -E "libEGL_legacy|libgallium_dri|libltw|libgl4es" || true
-          cd out && zip -r NyxorLauncher-Beta-V8.zip NyxorLauncher-Beta-V8.apk && ls -lh
+          cp "$APK" out/NyxorLauncher-V1.apk
+          unzip -l out/NyxorLauncher-V1.apk | grep -E "libEGL_legacy|libgallium_dri|libltw|libgl4es" || true
+          cd out && zip -r NyxorLauncher-V1.zip NyxorLauncher-V1.apk && ls -lh
       - uses: actions/upload-artifact@v4
         with:
-          name: NyxorLauncher-Beta-V8
+          name: NyxorLauncher-V1
           path: out/
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: beta-v8
-          name: NyxorLauncher Beta V8
+          tag_name: v1
+          name: NyxorLauncher V1
+          prerelease: false
           body: |
-            NyxorLauncher Beta V8 by nyxora_xd
+            NyxorLauncher V1 by nyxora_xd
             Minecraft Java launcher for Android
 
-            Beta V8 changes:
+            Official V1 launch. V1 changes:
             - Modrinth downloads with instance picker for mods, resource packs and shader packs
             - Always use Latest
             - Includes previous fixes: LTW/GL4ES/Mesa aars, NyxorLauncher branding, menu background, runtime fix
 
-            Install NyxorLauncher-Beta-V8.apk. Zip contains same APK.
+            Install NyxorLauncher-V1.apk. Zip contains same APK.
           files: |
-            out/NyxorLauncher-Beta-V8.apk
-            out/NyxorLauncher-Beta-V8.zip
+            out/NyxorLauncher-V1.apk
+            out/NyxorLauncher-V1.zip
