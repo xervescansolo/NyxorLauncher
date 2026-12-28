@@ -277,11 +277,21 @@ public class ModrinthModsFragment extends Fragment {
     private void download(String url, File out) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setRequestProperty("User-Agent", "NyxorLauncher/1.0 (nyxora_xd)");
-        c.setConnectTimeout(15000); c.setReadTimeout(60000);
-        try (InputStream is = c.getInputStream(); FileOutputStream os = new FileOutputStream(out)) {
-            byte[] buf = new byte[65536]; int n;
-            while ((n = is.read(buf)) > 0) os.write(buf, 0, n);
+        c.setConnectTimeout(60000); c.setReadTimeout(120000);
+        Exception last = null;
+        for (int attempt = 0; attempt < 3; attempt++) {
+            try {
+                HttpURLConnection cc = (HttpURLConnection) new URL(url).openConnection();
+                cc.setRequestProperty("User-Agent", "NyxorLauncher/1.0 (nyxora_xd)");
+                cc.setConnectTimeout(60000); cc.setReadTimeout(120000);
+                try (InputStream is = cc.getInputStream(); FileOutputStream os = new FileOutputStream(out)) {
+                    byte[] buf = new byte[65536]; int n;
+                    while ((n = is.read(buf)) > 0) os.write(buf, 0, n);
+                }
+                return;
+            } catch (Exception e) { last = e; Thread.sleep(2000); }
         }
+        throw last;
     }
 
     private void runUi(Runnable r) {
